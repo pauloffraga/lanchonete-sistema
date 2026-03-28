@@ -1,0 +1,7 @@
+A lanchonete enfrentava dificuldades na organização dos pedidos devido ao uso de registros manuais. 
+Com o aumento da demanda, tornou-se necessário um sistema para centralizar e organizar as informações.
+
+A solução proposta utiliza um banco de dados PostgreSQL com tabelas para clientes, produtos, pedidos e itens do pedido. 
+Essa estrutura permite armazenar e relacionar os dados de forma eficiente, evitando redundâncias.
+
+Com isso, é possível consultar pedidos, identificar clientes, calcular totais e melhorar o controle do negócio.

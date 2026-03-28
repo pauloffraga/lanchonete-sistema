@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Lanchonete App</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(135deg, #ff7e5f, #feb47b);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      width: 320px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #ff7e5f;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ff5a3c;
+    }
+
+    .status {
+      margin-top: 10px;
+      font-size: 14px;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2> Novo Pedido CANIL Burguer</h2>
+
+  <input type="number" id="cliente_id" placeholder="ID do Cliente">
+
+  <input type="number" id="produto_id" placeholder="ID do Produto">
+  <input type="number" id="quantidade" placeholder="Quantidade">
+  <input type="number" id="preco" placeholder="Preço">
+
+  <button onclick="criarPedido()">Enviar Pedido</button>
+
+  <div class="status" id="status"></div>
+</div>
+
+<script>
+async function criarPedido() {
+  const cliente_id = document.getElementById('cliente_id').value;
+  const produto_id = document.getElementById('produto_id').value;
+  const quantidade = document.getElementById('quantidade').value;
+  const preco = document.getElementById('preco').value;
+
+  const response = await fetch('http://localhost:3000/pedidos', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      cliente_id,
+      itens: [
+        {
+          produto_id,
+          quantidade,
+          preco
+        }
+      ]
+    })
+  });
+
+  if (response.ok) {
+    document.getElementById('status').innerText = "Pedido enviado com sucesso!";
+  } else {
+    document.getElementById('status').innerText = "Erro ao enviar pedido.";
+  }
+}
+</script>
+
+</body>
+</html>
